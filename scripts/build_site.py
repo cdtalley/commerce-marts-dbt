@@ -155,6 +155,8 @@ body += section(
     + code("python3 scripts/build_site.py"),
 )
 
+SOURCE_URL = "https://origin.cursor.com/git/prismbase/tmp-e1dc50ddfa3305e4"
+
 html_text = page(
     repo=REPO,
     title="commerce-marts-dbt: dbt lineage on synthetic commerce data",
@@ -172,6 +174,8 @@ html_text = page(
     ),
     kicker="commerce-marts-dbt · dbt · Snowflake SQL · DuckDB CI",
     extra_links=(("Lineage", "#lineage"),),
+    source_url=SOURCE_URL,
+    source_label="Source",
 )
 
 write_site(ROOT / "site", html_text)

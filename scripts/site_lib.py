@@ -194,8 +194,8 @@ def flow(nodes, edges, cols=3, node_w=210, node_h=70, gx=56, gy=46, mobile_order
     return f'<div class="fig"><div class="desk">{build("d")}</div><div class="mob">{"".join(mp)}</div></div>'
 
 
-def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links=()):
-    gh = f"https://github.com/cdtalley/{repo}"
+def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links=(), source_url=None, source_label="GitHub"):
+    gh = source_url or f"https://github.com/cdtalley/{repo}"
     links = "".join(f'<a class="btn" href="{esc(u)}">{esc(t)}</a>' for t, u in extra_links)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -208,18 +208,18 @@ def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links
 <style>{CSS}</style></head>
 <body>
 <nav><div class="wrap"><a class="brand" href="{PORTFOLIO}">{AUTHOR}</a>
-<div class="l"><a href="#results">Results</a><a href="#run">Run it</a><a href="{gh}">GitHub</a><a href="{PORTFOLIO}">draketalley.ai</a></div></div></nav>
+<div class="l"><a href="#lineage">Lineage</a><a href="#run">Run it</a><a href="{esc(gh)}">{esc(source_label)}</a><a href="{PORTFOLIO}">draketalley.ai</a></div></div></nav>
 <header class="hero"><div class="wrap">
 <div class="kicker">{esc(kicker or repo)}</div>
 <h1>{esc(tagline)}</h1>
 <p class="lede">{lede}</p>
-<div class="btns"><a class="btn p" href="{gh}">View source on GitHub</a><a class="btn" href="{PORTFOLIO}">More work: draketalley.ai</a>{links}</div>
+<div class="btns"><a class="btn p" href="{esc(gh)}">View source</a><a class="btn" href="{PORTFOLIO}">More work: draketalley.ai</a>{links}</div>
 </div></header>
 <main><div class="wrap">
 {sections}
 </div></main>
-<footer><div class="wrap">Built by {AUTHOR}. Every result on this page comes from running the code in
-<a href="{gh}">{repo}</a> on <strong>synthetic data</strong>; no client data is involved.
+<footer><div class="wrap">Built by {AUTHOR}. Inventory and lineage on this page come from
+<a href="{esc(gh)}">{esc(repo)}</a> on <strong>synthetic data</strong>; no client data is involved.
 This page is generated at deploy time by <code>scripts/build_site.py</code> from the committed output in <code>docs/</code>.
 &middot; <a href="{PORTFOLIO}">draketalley.ai</a></div></footer>
 </body></html>"""
