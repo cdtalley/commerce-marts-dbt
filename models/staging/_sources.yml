@@ -1,0 +1,82 @@
+version: 2
+
+sources:
+  - name: raw_commerce
+    description: >
+      Synthetic commerce source tables loaded via dbt seeds. Every row is
+      fabricated for portfolio demonstration. No production data.
+    schema: raw
+    meta:
+      owner: Drake Talley
+      data_classification: synthetic
+    tables:
+      - name: raw_customers
+        description: Synthetic customer master records.
+        columns:
+          - name: customer_id
+            description: Surrogate customer key (synthetic).
+            tests:
+              - unique
+              - not_null
+          - name: email
+            description: Placeholder email on the example.invalid domain.
+          - name: is_synthetic
+            description: Always true for this dataset.
+
+      - name: raw_products
+        description: Synthetic product catalog.
+        columns:
+          - name: product_id
+            description: Surrogate product key (synthetic).
+            tests:
+              - unique
+              - not_null
+          - name: unit_price
+            description: List price in USD at seed time.
+          - name: is_synthetic
+            description: Always true for this dataset.
+
+      - name: raw_orders
+        description: Synthetic order headers.
+        columns:
+          - name: order_id
+            description: Surrogate order key (synthetic).
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: Customer who placed the order.
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_commerce', 'raw_customers')
+                  field: customer_id
+          - name: order_total
+            description: Header total in USD; must match sum of line items.
+          - name: is_synthetic
+            description: Always true for this dataset.
+
+      - name: raw_order_items
+        description: Synthetic order line items.
+        columns:
+          - name: order_item_id
+            description: Surrogate line-item key (synthetic).
+            tests:
+              - unique
+              - not_null
+          - name: order_id
+            description: Parent order.
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_commerce', 'raw_orders')
+                  field: order_id
+          - name: product_id
+            description: Product sold on the line.
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_commerce', 'raw_products')
+                  field: product_id
+          - name: is_synthetic
+            description: Always true for this dataset.

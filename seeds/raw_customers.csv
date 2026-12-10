@@ -1,0 +1,13 @@
+customer_id,first_name,last_name,email,segment,region,created_at,is_synthetic
+C001,Ava,Nguyen,ava.nguyen@example.invalid,enterprise,west,2024-01-08 14:22:00,true
+C002,Marcus,Reid,marcus.reid@example.invalid,smb,midwest,2024-01-15 09:05:00,true
+C003,Priya,Shah,priya.shah@example.invalid,enterprise,east,2024-02-02 11:40:00,true
+C004,Jonah,Blake,jonah.blake@example.invalid,consumer,south,2024-02-19 16:18:00,true
+C005,Elena,Vargas,elena.vargas@example.invalid,smb,west,2024-03-01 08:55:00,true
+C006,Theo,Kim,theo.kim@example.invalid,consumer,east,2024-03-12 13:02:00,true
+C007,Nora,Patel,nora.patel@example.invalid,enterprise,midwest,2024-03-28 10:27:00,true
+C008,Samir,Ortiz,samir.ortiz@example.invalid,smb,south,2024-04-04 15:44:00,true
+C009,Grace,Chen,grace.chen@example.invalid,consumer,west,2024-04-18 12:11:00,true
+C010,Leo,Hart,leo.hart@example.invalid,enterprise,east,2024-05-03 09:33:00,true
+C011,Mila,Brooks,mila.brooks@example.invalid,smb,midwest,2024-05-21 17:06:00,true
+C012,Owen,Diaz,owen.diaz@example.invalid,consumer,south,2024-06-07 10:50:00,true

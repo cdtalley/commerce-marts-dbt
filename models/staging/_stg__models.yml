@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned synthetic customers from the raw seed.
+    columns:
+      - name: customer_id
+        description: Primary customer key.
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: Placeholder email (@example.invalid).
+        tests:
+          - not_null
+      - name: customer_segment
+        description: enterprise | smb | consumer (lowercased).
+      - name: region
+        description: Sales region (lowercased).
+      - name: created_at
+        description: Account creation timestamp (synthetic).
+      - name: is_synthetic
+        description: Dataset flag; always true.
+
+  - name: stg_products
+    description: Cleaned synthetic product catalog.
+    columns:
+      - name: product_id
+        description: Primary product key.
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Display name.
+        tests:
+          - not_null
+      - name: product_category
+        description: Product category (lowercased).
+      - name: list_unit_price
+        description: Catalog list price in USD.
+        tests:
+          - not_null
+      - name: is_active
+        description: Whether the SKU is sellable.
+      - name: is_synthetic
+        description: Dataset flag; always true.
+
+  - name: stg_orders
+    description: Cleaned synthetic order headers.
+    columns:
+      - name: order_id
+        description: Primary order key.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Ordering customer.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: ordered_at
+        description: Order timestamp (synthetic).
+        tests:
+          - not_null
+      - name: order_status
+        description: completed | cancelled (lowercased).
+      - name: order_total
+        description: Header total in USD.
+        tests:
+          - not_null
+      - name: currency_code
+        description: ISO currency code (uppercased).
+      - name: is_synthetic
+        description: Dataset flag; always true.
+
+  - name: stg_order_items
+    description: Cleaned synthetic order line items.
+    columns:
+      - name: order_item_id
+        description: Primary line-item key.
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Parent order.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        description: Product on the line.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: quantity
+        description: Units sold.
+        tests:
+          - not_null
+      - name: unit_price
+        description: Unit price charged on the line (may differ from list).
+      - name: line_total
+        description: quantity * unit_price.
+        tests:
+          - not_null
+      - name: is_synthetic
+        description: Dataset flag; always true.

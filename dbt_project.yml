@@ -1,0 +1,60 @@
+name: commerce_marts
+version: 1.0.0
+config-version: 2
+
+profile: commerce_marts
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+docs-paths: ["docs"]
+
+clean-targets:
+  - target
+  - dbt_packages
+  - logs
+
+vars:
+  # Synthetic commerce dataset only. No real customer or order data.
+  dataset_label: "synthetic"
+
+seeds:
+  commerce_marts:
+    +schema: raw
+    +quote_columns: false
+    raw_customers:
+      +column_types:
+        customer_id: varchar
+        email: varchar
+        created_at: timestamp
+    raw_products:
+      +column_types:
+        product_id: varchar
+        unit_price: numeric
+    raw_orders:
+      +column_types:
+        order_id: varchar
+        customer_id: varchar
+        ordered_at: timestamp
+        order_total: numeric
+    raw_order_items:
+      +column_types:
+        order_item_id: varchar
+        order_id: varchar
+        product_id: varchar
+        quantity: integer
+        unit_price: numeric
+        line_total: numeric
+
+models:
+  commerce_marts:
+    +materialized: view
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

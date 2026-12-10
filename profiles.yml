@@ -1,0 +1,24 @@
+# Local / CI profiles. Copy to ~/.dbt/profiles.yml or set DBT_PROFILES_DIR to this
+# directory. DuckDB is the default so the project runs without a Snowflake account.
+# Snowflake values below are placeholders only — never commit real credentials.
+
+commerce_marts:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "target/commerce_marts.duckdb"
+      schema: main
+      threads: 4
+
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'YOUR_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'YOUR_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'YOUR_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'COMMERCE_ANALYTICS') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING_WH') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'STAGING') }}"
+      threads: 4
+      client_session_keep_alive: false

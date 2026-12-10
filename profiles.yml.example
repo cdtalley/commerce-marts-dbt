@@ -1,0 +1,29 @@
+# Example profiles for commerce_marts.
+# Copy to ~/.dbt/profiles.yml (or point DBT_PROFILES_DIR at a directory that
+# contains profiles.yml). Replace every YOUR_* placeholder before using Snowflake.
+# The checked-in profiles.yml already configures DuckDB for local and CI runs.
+
+commerce_marts:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "target/commerce_marts.duckdb"
+      schema: main
+      threads: 4
+
+    snowflake:
+      type: snowflake
+      account: YOUR_ACCOUNT          # e.g. xy12345.us-east-1
+      user: YOUR_USER
+      # Prefer key-pair or SSO in real deployments. Password shown for clarity only.
+      password: YOUR_PASSWORD
+      role: TRANSFORMER
+      database: COMMERCE_ANALYTICS
+      warehouse: TRANSFORMING_WH
+      schema: STAGING
+      threads: 4
+      client_session_keep_alive: false
+      # Optional key-pair auth instead of password:
+      # private_key_path: /path/to/rsa_key.p8
+      # private_key_passphrase: YOUR_PASSPHRASE

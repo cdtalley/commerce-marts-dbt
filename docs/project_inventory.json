@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "project": "commerce_marts",
+  "author": "Drake Talley",
+  "dialect_target": "snowflake",
+  "ci_runtime": "duckdb",
+  "seeds": [
+    "raw_customers",
+    "raw_order_items",
+    "raw_orders",
+    "raw_products"
+  ],
+  "staging_models": [
+    "stg_customers",
+    "stg_order_items",
+    "stg_orders",
+    "stg_products"
+  ],
+  "mart_models": [
+    "dim_customers",
+    "fct_order_items",
+    "fct_orders",
+    "mart_customer_orders"
+  ],
+  "custom_tests": [
+    "assert_order_totals_match_items"
+  ],
+  "seed_row_counts": {
+    "raw_customers": 12,
+    "raw_products": 8,
+    "raw_orders": 15,
+    "raw_order_items": 30
+  },
+  "lineage_edges": [
+    ["raw_customers", "stg_customers"],
+    ["raw_products", "stg_products"],
+    ["raw_orders", "stg_orders"],
+    ["raw_order_items", "stg_order_items"],
+    ["stg_customers", "dim_customers"],
+    ["stg_orders", "dim_customers"],
+    ["stg_orders", "fct_orders"],
+    ["stg_order_items", "fct_orders"],
+    ["stg_order_items", "fct_order_items"],
+    ["stg_orders", "fct_order_items"],
+    ["stg_products", "fct_order_items"],
+    ["dim_customers", "mart_customer_orders"],
+    ["fct_orders", "mart_customer_orders"]
+  ]
+}

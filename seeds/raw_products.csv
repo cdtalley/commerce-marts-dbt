@@ -1,0 +1,9 @@
+product_id,product_name,category,unit_price,is_active,is_synthetic
+P100,Harbor Desk Lamp,home,48.00,true,true
+P101,Northwind Notebook Set,office,18.50,true,true
+P102,Cedar Travel Mug,lifestyle,24.00,true,true
+P103,Atlas Wireless Mouse,electronics,39.99,true,true
+P104,Lumen Monitor Stand,office,72.00,true,true
+P105,Field Day Backpack,lifestyle,89.00,true,true
+P106,Pixel Cable Kit,electronics,14.99,true,true
+P107,Summit Water Bottle,lifestyle,22.00,false,true

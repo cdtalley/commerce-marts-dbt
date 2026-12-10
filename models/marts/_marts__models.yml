@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: >
+      Customer dimension with lifetime order aggregates. Built from synthetic
+      staging models; every row is fabricated.
+    columns:
+      - name: customer_id
+        description: Primary customer key.
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: Placeholder email.
+      - name: customer_segment
+        description: enterprise | smb | consumer.
+      - name: region
+        description: Sales region.
+      - name: order_count
+        description: Count of all orders (including cancelled).
+      - name: completed_order_count
+        description: Count of completed orders.
+      - name: lifetime_order_total
+        description: Sum of completed order_total values.
+      - name: first_ordered_at
+        description: Timestamp of earliest order, if any.
+      - name: last_ordered_at
+        description: Timestamp of most recent order, if any.
+      - name: is_synthetic
+        description: Always true in this project.
+
+  - name: fct_orders
+    description: >
+      Order-grain fact with line-item rollups and recognized revenue
+      (zero for cancelled orders). Synthetic data only.
+    columns:
+      - name: order_id
+        description: Primary order key.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Ordering customer.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: order_date
+        description: Calendar date of the order.
+      - name: order_status
+        description: completed | cancelled.
+      - name: order_total
+        description: Header total; tested to match items_subtotal.
+        tests:
+          - not_null
+      - name: items_subtotal
+        description: Sum of line_total from fct/stg order items.
+      - name: recognized_revenue
+        description: items_subtotal for completed orders; else 0.
+      - name: is_synthetic
+        description: Always true in this project.
+
+  - name: fct_order_items
+    description: Line-item fact with product attributes. Synthetic data only.
+    columns:
+      - name: order_item_id
+        description: Primary line-item key.
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Parent order.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fct_orders')
+              field: order_id
+      - name: product_id
+        description: Product sold.
+        tests:
+          - not_null
+      - name: quantity
+        description: Units on the line.
+      - name: charged_unit_price
+        description: Price charged (may differ from list).
+      - name: list_unit_price
+        description: Catalog list price at seed time.
+      - name: unit_price_delta
+        description: charged_unit_price minus list_unit_price.
+      - name: line_total
+        description: Extended amount for the line.
+      - name: is_synthetic
+        description: Always true in this project.
+
+  - name: mart_customer_orders
+    description: >
+      Reporting mart joining customers to orders for BI-style queries.
+      Synthetic data only.
+    columns:
+      - name: order_id
+        description: Order key at mart grain.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Customer key.
+        tests:
+          - not_null
+      - name: recognized_revenue
+        description: Revenue recognized for the order.
+      - name: customer_segment
+        description: Customer segment at order time (from dim).
+      - name: region
+        description: Customer region.
+      - name: is_synthetic
+        description: Always true in this project.

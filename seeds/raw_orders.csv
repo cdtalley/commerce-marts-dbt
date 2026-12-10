@@ -1,0 +1,16 @@
+order_id,customer_id,ordered_at,status,order_total,currency,is_synthetic
+O9001,C001,2024-06-10 10:15:00,completed,120.00,USD,true
+O9002,C002,2024-06-11 14:42:00,completed,57.50,USD,true
+O9003,C003,2024-06-12 09:08:00,completed,111.99,USD,true
+O9004,C004,2024-06-13 16:21:00,cancelled,48.00,USD,true
+O9005,C001,2024-06-15 11:03:00,completed,161.00,USD,true
+O9006,C005,2024-06-16 13:55:00,completed,86.99,USD,true
+O9007,C006,2024-06-18 08:40:00,completed,42.50,USD,true
+O9008,C007,2024-06-19 15:17:00,completed,216.00,USD,true
+O9009,C008,2024-06-20 12:29:00,completed,63.99,USD,true
+O9010,C009,2024-06-22 17:45:00,completed,113.00,USD,true
+O9011,C010,2024-06-24 10:02:00,completed,87.99,USD,true
+O9012,C003,2024-06-25 14:11:00,completed,96.00,USD,true
+O9013,C011,2024-06-27 09:36:00,completed,39.99,USD,true
+O9014,C012,2024-06-28 18:20:00,completed,146.50,USD,true
+O9015,C002,2024-06-30 11:48:00,completed,72.00,USD,true

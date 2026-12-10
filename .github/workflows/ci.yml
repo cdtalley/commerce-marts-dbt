@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+
+jobs:
+  dbt-duckdb:
+    name: dbt build + test (DuckDB)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dbt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: dbt debug
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}
+        run: |
+          mkdir -p target
+          dbt debug --target duckdb
+
+      - name: dbt build
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}
+        run: dbt build --target duckdb
+
+      - name: dbt docs generate
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}
+        run: dbt docs generate --target duckdb
+
+      - name: Upload dbt docs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs
+          path: |
+            target/manifest.json
+            target/catalog.json
+            target/index.html
+            target/graph.gpickle
+          if-no-files-found: warn
+
+  terraform-validate:
+    name: terraform validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: terraform init (no backend)
+        run: terraform init -backend=false
+
+      - name: terraform validate
+        run: terraform validate
