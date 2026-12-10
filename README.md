@@ -2,7 +2,7 @@
 
 dbt project by **Drake Talley** for analytics engineering and data engineering portfolio work: staging models and marts on a **synthetic** commerce dataset (customers, products, orders, line items), with tests, docs, Snowflake object Terraform, and a DuckDB path so the project runs without a Snowflake account.
 
-Draft repository: `https://origin.cursor.com/git/prismbase/tmp-e1dc50ddfa3305e4.git` (rename/publish when ready).
+Published Origin repo: [`https://origin.cursor.com/git/prismbase/commerce-marts-dbt.git`](https://origin.cursor.com/git/prismbase/commerce-marts-dbt.git).
 
 SQL is written for the **Snowflake** dialect. **Local runs and CI use DuckDB.** Snowflake remains the configured production-style target in `profiles.yml` / `profiles.yml.example`.
 

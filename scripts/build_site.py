@@ -155,7 +155,7 @@ body += section(
     + code("python3 scripts/build_site.py"),
 )
 
-SOURCE_URL = "https://origin.cursor.com/git/prismbase/tmp-e1dc50ddfa3305e4"
+SOURCE_URL = "https://github.com/cdtalley/commerce-marts-dbt"
 
 html_text = page(
     repo=REPO,
