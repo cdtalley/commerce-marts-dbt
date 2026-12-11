@@ -2,6 +2,8 @@
 
 dbt project by **Drake Talley** for analytics engineering and data engineering portfolio work: staging models and marts on a **synthetic** commerce dataset (customers, products, orders, line items), with tests, docs, Snowflake object Terraform, and a DuckDB path so the project runs without a Snowflake account.
 
+**[Live demo: https://commerce-marts-dbt.vercel.app](https://commerce-marts-dbt.vercel.app)** (synthetic data; lineage page built from this repo)
+
 **GitHub:** [`https://github.com/cdtalley/commerce-marts-dbt`](https://github.com/cdtalley/commerce-marts-dbt)
 
 SQL is written for the **Snowflake** dialect. **Local runs and CI use DuckDB.** Snowflake remains the configured production-style target in `profiles.yml` / `profiles.yml.example`.
