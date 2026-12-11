@@ -4,8 +4,6 @@ dbt project by **Drake Talley** for analytics engineering and data engineering p
 
 **GitHub:** [`https://github.com/cdtalley/commerce-marts-dbt`](https://github.com/cdtalley/commerce-marts-dbt)
 
-Origin mirror: [`https://origin.cursor.com/git/prismbase/commerce-marts-dbt.git`](https://origin.cursor.com/git/prismbase/commerce-marts-dbt.git).
-
 SQL is written for the **Snowflake** dialect. **Local runs and CI use DuckDB.** Snowflake remains the configured production-style target in `profiles.yml` / `profiles.yml.example`.
 
 ## What is in the repo
