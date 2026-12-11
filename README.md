@@ -6,6 +6,8 @@ dbt project by **Drake Talley** for analytics engineering and data engineering p
 
 SQL is written for the **Snowflake** dialect. **Local runs and CI use DuckDB.** Snowflake remains the configured production-style target in `profiles.yml` / `profiles.yml.example`.
 
+![Lineage on the synthetic commerce dataset: seeds to staging views to dim_customers, fct_orders, fct_order_items and mart_customer_orders, with tests and docs (synthetic data)](docs/lineage.png)
+
 ## What is in the repo
 
 | Path | Purpose |
