@@ -17,6 +17,11 @@ SQL is written for the **Snowflake** dialect. **Local runs and CI use DuckDB.** 
 
 Analysts need raw order data organized into reliable tables before any report can be trusted. This project turns synthetic customer, product and order data into clean customer and order tables, with automatic checks such as order totals matching their line items. It is written for the Snowflake data warehouse and also runs on a local database, so anyone can reproduce it without a Snowflake account. Checked and documented tables give every dashboard the same numbers.
 
+## Design decisions
+
+- Models are written in the Snowflake dialect, and the default target in `profiles.yml` is DuckDB. CI runs `dbt build` and `terraform validate` without a Snowflake account.
+- A singular test checks that each order header total equals the sum of its line items, on top of the schema tests (`unique`, `not_null`, `relationships`).
+
 ## What is in the repo
 
 | Path | Purpose |
