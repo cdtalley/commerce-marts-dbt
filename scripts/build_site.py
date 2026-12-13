@@ -101,6 +101,7 @@ edge_rows = [[a, "→", b] for a, b in INV["lineage_edges"]]
 edge_tbl = table(["Upstream", "", "Downstream"], edge_rows)
 
 body = ""
+body += section("plain", "In plain language", "<p>Analysts need raw order data organized into reliable tables before any report can be trusted. This project turns synthetic customer, product and order data into clean customer and order tables, with automatic checks such as order totals matching their line items. It is written for the Snowflake data warehouse and also runs on a local database, so anyone can reproduce it without a Snowflake account. Checked and documented tables give every dashboard the same numbers.</p>")
 body += section(
     "what",
     "What it is",
